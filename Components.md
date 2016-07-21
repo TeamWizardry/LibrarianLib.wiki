@@ -5,7 +5,10 @@ Components `GuiComponent` are individual objects on a GUI. You can add them to a
 ## Concepts
 
 ### Tags
-Components can have any number of case insensitive strings as tags. You can use `.addTag(tag)` to add a tag if it doesn't exist yet, `.removeTag(tag)` to remove one if it exists, `.hasTag(tag)` to check if the component has a given tag, and `.getTags()` to get an unmodifiable set with all the component's tags.
+Components can have any number of objects as tags. You can use `.addTag(tag)` to add a tag if it doesn't exist yet, `.removeTag(tag)` to remove one if it exists, `.hasTag(tag)` to check if the component has a given tag, and `.getTags()` to get an unmodifiable set with all the component's tags.
+
+### Data
+Data is stored in a component by class. Add data using `.setData(dataClass, dataInstance)` to set the data, and `.getData(dataClass)` to get it back.
 
 ### Subcomponents
 Any component can have subcomponents. Subcomponents are other components nested within itself. You can add or remove subcomponents using the `.add(component)`, `.remove(component)`, and `.remove(tag)` methods. You can also process all children (does not search recursivly) that have a given tag by using `.getByTag(tag, consumerLambda)`.
