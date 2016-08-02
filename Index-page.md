@@ -10,6 +10,10 @@ Page data:
 ```json
 "icons": [
     {
-        "icon": "
+        "icon": "<SPRITE>",
+        "text": "The text to show in the tip",
+        "link": "<LINK>"
+    },
+    "More icons like above..."
 ]
 ```
