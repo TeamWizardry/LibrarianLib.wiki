@@ -21,3 +21,7 @@ The entire guide is built from pages. Entries are a JSON file, and each one can 
 Global data generally data that wraps applies to multiple pages. For example, text pages can pull a specific page of text from a large block of text, removing the need to specify the text on each page and handle wrapping along multiple pages yourself.
 
 Page data is data the page uses to display itself. For example, the text page has a property to specify what text to display, and the structure page has a property to specify what structure file to load.
+
+#### Links
+
+Links are used throughout guides, and are as follows: A link is almost exactly like a link on the internet. Links don't require `.json` to be added to the end. You can have absolute links like `/some/dir/guide` which will link to `documentation/en_US/some/dir/guide.json` and you can have relative links which will link relative to the directory this page is in. If you're looking at `/some/dir/guide` and you click a link `sponge/bob` it will take you to `/some/dir/sponge/bob`. Adding a `:<num>` at the end of a link will link to a specific page (0-indexed. I'm a programmer, what do you expect.)
