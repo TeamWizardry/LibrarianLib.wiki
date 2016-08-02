@@ -1,4 +1,5 @@
 # Text page
+###### _Type code: "text"_
 
 Text pages are the majority of the pages you'll create, and are very simple.
 
@@ -17,12 +18,14 @@ Text pages are the majority of the pages you'll create, and are very simple.
 
 #### Page data:
 
+With the text defined inside the page:
 ```json
 "text": [
     "<text definition>"
 ]
 ```
-or
+
+Using a specific page from a global text section:
 ```json
 "text": {
     "global":"<section name>",
