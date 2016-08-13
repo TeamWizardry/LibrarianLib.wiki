@@ -123,7 +123,7 @@ A 3D view and navigation component. Displays child components in 3D and allows t
 ### ButtonTemplate <sup>no JavaDocs</sup> <sup>unfinished</sup>
 [template [GUIStyle [input [texture 
 
-A template for a basic button. The button contains a string and adjusts to fit that string.
+A template for a basic button. The button automatically adjusts to the size of the child components.
 
 ## Mixins
 ---
