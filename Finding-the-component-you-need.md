@@ -27,50 +27,6 @@ Tags (use Ctrl/Cmd+F to find these in the page):
 
 
 ---
-### GlMixin.pushPopMatrix <sup>no JavaDocs</sup>
-[mixin [OpenGL
-
-Calls `GlStateManager.pushMatrix()` before drawing, pops after drawing.
-
----
-### GlMixin.pushPopAttrib <sup>no JavaDocs</sup>
-[mixin [OpenGL
-
-Calls `GlStateManager.pushAttrib()` before drawing, pops after drawing.
-
----
-### GlMixin.color <sup>no JavaDocs</sup>
-[mixin [OpenGL [color
-
-(includes [GlMixin.pushPopAttrib](#glmixinpushpopattrib-no-javadocs))
-
-Changes the OpenGL color before drawing the component or it's children. Returns an `Option<Color>` that you use to specify the color
-
----
-### GlMixin.transform <sup>no JavaDocs</sup>
-[mixin [OpenGL [movement [3D
-
-(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
-
-Translates by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the translation.
-
----
-### GlMixin.scale <sup>no JavaDocs</sup>
-[mixin [OpenGL [movement [3D
-
-(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
-
-Scales by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the scale.
-
----
-### GlMixin.rotate <sup>no JavaDocs</sup>
-[mixin [OpenGL [movement [3D
-
-(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
-
-Rotates by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the scale.
-
----
 ### ComponentVoid <sup>no JavaDocs</sup>
 [component [layout [nodraw
 
@@ -160,7 +116,75 @@ A center alignment component. Aligns all it's children to be centered based on t
 
 A 3D view and navigation component. Displays child components in 3D and allows the user to navigate through the 3D space.
 
+---
+## Templates
 
+
+
+---
+## Mixins
+
+---
+### GlMixin.pushPopMatrix <sup>no JavaDocs</sup>
+[mixin [OpenGL
+
+Calls `GlStateManager.pushMatrix()` before drawing, pops after drawing.
+
+---
+### GlMixin.pushPopAttrib <sup>no JavaDocs</sup>
+[mixin [OpenGL
+
+Calls `GlStateManager.pushAttrib()` before drawing, pops after drawing.
+
+---
+### GlMixin.color <sup>no JavaDocs</sup>
+[mixin [OpenGL [color
+
+(includes [GlMixin.pushPopAttrib](#glmixinpushpopattrib-no-javadocs))
+
+Changes the OpenGL color before drawing the component or it's children. Returns an `Option<Color>` that you use to specify the color
+
+---
+### GlMixin.transform <sup>no JavaDocs</sup>
+[mixin [OpenGL [movement [3D
+
+(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
+
+Translates by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the translation.
+
+---
+### GlMixin.scale <sup>no JavaDocs</sup>
+[mixin [OpenGL [movement [3D
+
+(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
+
+Scales by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the scale.
+
+---
+### GlMixin.rotate <sup>no JavaDocs</sup>
+[mixin [OpenGL [movement [3D
+
+(includes [GlMixin.pushPopMatrix](#glmixinpushpopmatrix-no-javadocs))
+
+Rotates by the specified amount before drawing. Returns an `Option<Vec3d>` that you use to specify the scale.
+
+---
+### ButtonMixin
+[mixin [input
+
+Adds events for the different states of a button and adds an easily hooked event for when the button is enabled and clicked.
+
+---
+### DragMixin
+[mixin [input [movement
+
+Adds draggable functionality to a component. Allows the component to be dragged with the mouse. 
+
+---
+### ScissorMixin
+[mixin [OpenGL
+
+Adds a scissor test to the component. The scissor test cuts off anything rendered outside the component's bounds as defined by the `getPos()` and `getSize()` methods.
 
 
 
