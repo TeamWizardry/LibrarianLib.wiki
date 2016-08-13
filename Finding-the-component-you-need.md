@@ -19,13 +19,13 @@ Tags (use Ctrl/Cmd+F to find these in the page):
 * [tooltip
 * [input
 * [navigation
+* [GUIStyle
 
 
 
 
-
-
-
+## Components
+---
 ---
 ### ComponentVoid <sup>no JavaDocs</sup>
 [component [layout [nodraw
@@ -116,15 +116,19 @@ A center alignment component. Aligns all it's children to be centered based on t
 
 A 3D view and navigation component. Displays child components in 3D and allows the user to navigate through the 3D space.
 
----
 ## Templates
-
-
-
 ---
+---
+
+### ButtonTemplate <sup>no JavaDocs</sup> <sup>unfinished</sup>
+[template [GUIStyle [input [texture 
+
+A template for a basic button. The button contains a string and adjusts to fit that string.
+
 ## Mixins
-
 ---
+---
+
 ### GlMixin.pushPopMatrix <sup>no JavaDocs</sup>
 [mixin [OpenGL
 
@@ -185,7 +189,6 @@ Adds draggable functionality to a component. Allows the component to be dragged 
 [mixin [OpenGL
 
 Adds a scissor test to the component. The scissor test cuts off anything rendered outside the component's bounds as defined by the `getPos()` and `getSize()` methods.
-
 
 
 
