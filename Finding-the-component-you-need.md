@@ -15,8 +15,9 @@ Tags (use Ctrl/Cmd+F to find these in the page):
 * [tiled
 * [border
 * [texture
-
-
+* [item
+* [tooltip
+* [input
 
 
 
@@ -99,10 +100,27 @@ A tiled textured component with a border. Draws an arbitrarily sized textured ar
 
 A tiled textured component that has caps. Draws an arbitrarily long textured area with sprites at the ends.
 
+---
+### ComponentSprite <sup>no JavaDocs</sup>
+[component [sprite [texture [color
 
+A sprite component. Draws a sprite at an arbitrary size on the screen. Stretches or squishes as necessary.
 
+---
+### ComponentSlot <sup>no JavaDocs</sup>
+[component [item [stack [tooltip
 
+A slot component. Draws an itemstack and enqueues it's tooltip. Tooltip and stack size text are customizable.
 
+---
+### ComponentSliderTray <sup>no JavaDocs</sup> <sup>move out of gui API into book API</sup>
+[component [nodraw [movement
+
+A component that slides out to the left of the screen and slides back once invalidated.
+
+---
+### ComponentSlider <sup>no JavaDocs</sup>
+[component [nodraw [movement [input
 
 
 
