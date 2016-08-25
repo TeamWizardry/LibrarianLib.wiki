@@ -19,7 +19,10 @@
 * Particle Spawner
 * Position functions
 * Color functions
-* Number functions
+* Number (scale) functions
+* Customizing
+    * Custom renderers
+    * Custom render layers
 
 ### Guide Book
 * Book registering
