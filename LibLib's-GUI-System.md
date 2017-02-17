@@ -2,7 +2,7 @@
 
 The Gui System works by components. Specifically `GuiComponent`s. These are like modules that you throw together, each module does something, renders something, clicks something, listens to events and responds, etc... all within itself.
 
-The system follows a base structure: Components have component children or parents. A custom "button" component could have a child component that renders the button's texture, another child that renders the "CLICK HERE" text, and another child that renders and item on top of it. You can hook a mouseClickEvent to the main parent "button" component and it'll do all the work for you so long as the bounding box of the "button" holds all the children inside of it. You can set the "button" component to be invisible and all the children will follow and vice versa. It's all ridiculously modular and stupid flexible.
+The system follows a base structure: Components have component children or parents. A custom `button` component could have a child component that renders the `button`'s texture, another child that renders the "`CLICK HERE`" text, and another child that renders and item on top of it. You can hook a `MouseClickEvent` to the main parent `button` component and it'll do all the work for you so long as the bounding box of the `button` holds all the children inside of it. You can set the `button` component to be invisible and all the children will follow and vice versa. It's all ridiculously modular and stupid flexible.
 
 Let's get started.
 
