@@ -53,12 +53,14 @@ public class BookGui extends GuiBase {
 
 The 2 fields get the sprite, which aren't that important for this documentation.
 
-# Children
+# Children & Event hooking
 
 Let's make a trade gui with slots each containing a "buy" button, a price with text, a coin icon, and items representing the output:
 ![](http://i.imgur.com/zgVOYeh.png)
 
 Ok that's admittedly a lot of components, but I made a TradeSlot class for each "slot" in the gui that we will be checking out:
+
+![](http://i.imgur.com/caTTC8f.png)
 
 First off, I made a `ComponentVoid` which is just an empty component of pure nothingness. It's used like a plate to stuff components into mainly. Each tradeslot in my gui is a `ComponentVoid` by itself.
 
