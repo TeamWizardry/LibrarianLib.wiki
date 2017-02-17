@@ -53,3 +53,39 @@ public class BookGui extends GuiBase {
 
 The 2 fields get the sprite, which aren't that important for this documentation.
 
+# Children
+
+Let's make a trade gui with slots each containing a "buy" button, a price with text, a coin icon, and items representing the output:
+![](http://i.imgur.com/zgVOYeh.png)
+
+Ok that's admittedly a lot of components, but I made a TradeSlot class for each "slot" in the gui that we will be checking out:
+
+First off, I made a `ComponentVoid` which is just an empty component of pure nothingness. It's used like a plate to stuff components into mainly. Each tradeslot in my gui is a `ComponentVoid` by itself.
+
+```java
+		ComponentVoid plate = new ComponentVoid(0, 0, 64, 24);
+```
+The bounding box is 64, 24 and I positioned it at 0, 0 because it doesn't matter in this case because I reposition the list of tradeslots with another component after.
+
+Next: The buy button.
+![](http://i.imgur.com/KrDw8QP.gifv)
+
+The buy button lights up with another texture when hovered over. This is done like so:
+
+```java
+		ComponentSprite buyButton = new ComponentSprite(sprBuyNormal, 40, 0);
+		
+		buyButton.BUS.hook(GuiComponent.ComponentTickEvent.class, (event) -> {
+			IWalletCapability walletCap = Minecraft.getMinecraft().player.getCapability(CapabilityWallet.WALLET, null);
+			if (tradeInfo.cost <= walletCap.getAmount()) {
+				if (event.getComponent().getMouseOver())
+					buyButton.setSprite(sprBuyHighlighted);
+				else buyButton.setSprite(sprBuyNormal);
+			} else buyButton.setSprite(sprBuyLocked);
+		});
+```
+So I made a `ComponentSprite` for the regular buy button texture (which is called sprBuyNormal) and positioned it at (40, 0). One very very important detail to know is that the position of a child component is **RELATIVE** to it's parent. So (0,0) of the buy button would be the **TOP LEFT** corner of the `ComponentVoid` which will be the parent of this thing.
+
+Next, to make the button light up when hovered over, we hooked a ComponentTickEvent. A thing to note here: I could've used the events `MouseIn/MouseOut` events but I didn't because I was lazy and didn't want to hook 2 events, but you can and *should* do that instead.
+
+The `ComponentTickEvent` fires every tick obviously. In it, I check if the player is able to afford the amount, if so, replace the texture of buyButtom with a highlighted version if the mouse is hovering it in `getMouseOver()`
