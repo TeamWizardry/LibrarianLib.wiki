@@ -26,7 +26,8 @@ So what you do is you make a new instance of the component you desire in `your c
 
 ```java
 		ComponentSprite componentBackground = new ComponentSprite(background, 0, 0);
-		getMainComponents().add(componentBackground);```
+		getMainComponents().add(componentBackground);
+```
 
 ComoponentSprite renders images into the gui via LibLib's Sprite system. You can read up on the Sprite system [here](COMING SOON).
 
@@ -47,7 +48,8 @@ public class BookGui extends GuiBase {
 		ComponentSprite componentBackground = new ComponentSprite(background, 0, 0);
 		getMainComponents().add(componentBackground);
 	}
-}```
+}
+```
 
 The 2 fields get the sprite, which aren't that important for this documentation.
 
