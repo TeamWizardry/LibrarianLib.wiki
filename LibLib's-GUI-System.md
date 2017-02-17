@@ -68,7 +68,7 @@ First off, I made a `ComponentVoid` which is just an empty component of pure not
 The bounding box is 64, 24 and I positioned it at 0, 0 because it doesn't matter in this case because I reposition the list of tradeslots with another component after.
 
 Next: The buy button.
-![](http://i.imgur.com/KrDw8QP.gifv)
+[This is a gif of the buy button when hovered over.](http://i.imgur.com/KrDw8QP.gifv)
 
 The buy button lights up with another texture when hovered over. This is done like so:
 
