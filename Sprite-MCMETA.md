@@ -37,7 +37,7 @@ Shorthand for defining a simple sprite's properties.
     "frames": <frames>,
     "frameTime": <frametime>,
     "offset": <offset>,
-    "ninePatch": <ninepatch>
+    "nineSlice": <nineslice>
 }
 ```
 Defines a single sprite's properties. All but `"pos"` are optional
@@ -77,10 +77,10 @@ immediately below the last.
 ---
 
 ```
-<ninepatch> = [|u border|, |v border|]
+<nineslice> = [|u border|, |v border|]
 ```
 Defines the width of the borders on the U and V axes of the texture. If both of these are
-null or `"ninePatch"` is unspecified the texture will not act as a ninepatch. Reducing one
+null or `"nineSlice"` is unspecified the texture will not act as a nine slice image. Reducing one
 or the other of these to zero will effectively reduce the sprite to a middle and two caps.
 When a ninepatch is drawn with `ISprite.drawClipped` the long parts will be clipped and tiled
 as opposed to stretched.
