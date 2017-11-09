@@ -63,6 +63,8 @@ immediately below the last.
 Defines the width of the borders on the U and V axes of the texture. If both of these are
 null or `"ninePatch"` is unspecified the texture will not act as a ninepatch. Reducing one
 or the other of these to zero will effectively reduce the sprite to a middle and two caps.
+When a ninepatch is drawn with `ISprite.drawClipped` the long parts will be clipped and tiled
+as opposed to stretched.
 ![](http://www.mordy.com/pics/symbol_guides.jpg)
 ```
 <ninepatch> = [|u border|, |v border|]
