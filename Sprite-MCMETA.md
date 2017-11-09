@@ -1,22 +1,29 @@
-```
-( look for <> elements elsewhere in the document, fill in |xxx| elements )
+( look for <> elements elsewhere in this document, |xxx| elements are placeholders for real values )
 
-// The root file
+The root file:
+```
 {
     // ... other mcmeta stuff
     "spritesheet": <spritesheet>
 }
+```
 
-// The spritesheet data
+Defines spritesheet data. The `"textureWidth"` and `"textureHeight"` values are used
+to calculate the UVs for the sprites while still allowing texturepacks to rescale the
+texture file for more detail.
+```
 <spritesheet> = {
     "textureWidth": |texture width in pixels|,
     "textureHeight": |texture height in pixels|,
     "|sprite name|": <sprite>
 }
+```
 
-// Shorthand for defining a simple sprite's properties
-// +u is right, +v is down
+Shorthand for defining a simple sprite's properties. 
++u is right, +v is down, and 0,0 is in the top left of the image.
+```
 <sprite> = [|u|, |v|, |width|, |height|] // (all ints)
+```
 
 Defines a single sprite's properties. All but `"pos"` are optional
 ```
