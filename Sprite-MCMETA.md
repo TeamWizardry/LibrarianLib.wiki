@@ -1,16 +1,13 @@
 ( look for <> elements elsewhere in this document, |xxx| elements are placeholders for real values )
 
-The root file:
 ```
 {
     // ... other mcmeta stuff
     "spritesheet": <spritesheet>
 }
 ```
+The root file
 
-Defines spritesheet data. The `"textureWidth"` and `"textureHeight"` values are used
-to calculate the UVs for the sprites while still allowing texturepacks to rescale the
-texture file for more detail.
 ```
 <spritesheet> = {
     "textureWidth": |texture width in pixels|,
@@ -18,14 +15,16 @@ texture file for more detail.
     "|sprite name|": <sprite>
 }
 ```
+Defines spritesheet data. The `"textureWidth"` and `"textureHeight"` values are used
+to calculate the UVs for the sprites while still allowing texturepacks to rescale the
+texture file for more detail.
 
-Shorthand for defining a simple sprite's properties. 
-+u is right, +v is down, and 0,0 is in the top left of the image.
 ```
 <sprite> = [|u|, |v|, |width|, |height|] // (all ints)
 ```
+Shorthand for defining a simple sprite's properties. 
++u is right, +v is down, and 0,0 is in the top left of the image.
 
-Defines a single sprite's properties. All but `"pos"` are optional
 ```
 <sprite> = {
     "pos": [|u|, |v|, |width|, |height|],
@@ -35,37 +34,38 @@ Defines a single sprite's properties. All but `"pos"` are optional
     "ninePatch": <ninepatch>
 }
 ```
+Defines a single sprite's properties. All but `"pos"` are optional
 
-Defines a simple number of one-tick frames. Shortcut for `[0, 1, 2, 3, ... frame count-1]`
 ```
 <frames> = |frame count, int|
 ```
+Defines a simple number of one-tick frames. Shortcut for `[0, 1, 2, 3, ... frame count-1]`
 
-Defines a sequence of frames, with each array element corresponding to a
-single tick.
 ```
 <frames> = [|frame1|, |frame2|, |frame3|, ...] // (all ints)
 ```
+Defines a sequence of frames, with each array element corresponding to a
+single tick.
 
-Defines the number of ticks each specified frame will be repeated.
 ```
 <frametime> = |frame time multiplier, int|
 ```
+Defines the number of ticks each specified frame will be repeated.
 
+```
+<offset> = [|u|, |v|]
+```
 Defines the position of frames. The formula for the adjusted u/v position of a frame is
 `[spriteU + offsetU*frameID, spriteV + offsetV*frameID]` where `frameID` is the number used
 in `<frames>`. Default value is `[0, |sprite height|]`, meaning each frame is by default
 immediately below the last.
-```
-<offset> = [|u|, |v|]
-```
 
+```
+<ninepatch> = [|u border|, |v border|]
+```
 Defines the width of the borders on the U and V axes of the texture. If both of these are
 null or `"ninePatch"` is unspecified the texture will not act as a ninepatch. Reducing one
 or the other of these to zero will effectively reduce the sprite to a middle and two caps.
 When a ninepatch is drawn with `ISprite.drawClipped` the long parts will be clipped and tiled
 as opposed to stretched.
 ![](http://www.mordy.com/pics/symbol_guides.jpg)
-```
-<ninepatch> = [|u border|, |v border|]
-```
