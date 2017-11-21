@@ -14,7 +14,7 @@ The root file
 <spritesheet> = {
     "textureWidth": |texture width in pixels|,
     "textureHeight": |texture height in pixels|,
-    "|sprite name|": <sprite>
+    "sprites: <spritelist>
 }
 ```
 Defines spritesheet data. The `"textureWidth"` and `"textureHeight"` values are used
@@ -22,6 +22,14 @@ to calculate the UVs for the sprites while still allowing texturepacks to rescal
 texture file for more detail.
 
 ---
+
+```
+<spritelist>: {
+    "|sprite name|": <sprite>,
+    ...
+}
+```
+Defines the list of sprites in the texture and their names.
 
 ```
 <sprite> = [|u|, |v|, |width|, |height|] // (all ints)
